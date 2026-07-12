@@ -5,7 +5,8 @@ import com.example.session08_1.entity.Book;
 import com.example.session08_1.repository.BookRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
-
+import com.example.session08_1.dto.BookUpdateStockDTO;
+import com.example.session08_1.exception.ResourceNotFoundException;
 import java.io.File;
 import java.io.IOException;
 
@@ -38,5 +39,21 @@ public class BookService {
         book.setCoverUrl(fileName);
 
         return bookRepository.save(book);
+    }
+    public Book updateBook(Long id, BookUpdateStockDTO dto) {
+
+        Book book = bookRepository.findById(id)
+                .orElseThrow(() ->
+                        new ResourceNotFoundException("Book not found"));
+
+        book.setStock(dto.getStock());
+
+        return bookRepository.save(book);
+    }
+    public Book getBookById(Long id){
+
+        return bookRepository.findById(id)
+                .orElseThrow(() ->
+                        new ResourceNotFoundException("Book not found"));
     }
 }
